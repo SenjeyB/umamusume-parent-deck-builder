@@ -77,6 +77,23 @@ const SCENARIOS = [
     ],
     teammates: [],
   },
+  {
+    id: "grand-masters",
+    name: "Grand Masters",
+    grants: [
+      {
+        how: "goddessWisdom",
+        options: [
+          { name: "Darley Arabian", skills: [210261] },
+          { name: "Godolphin Barb", skills: [210271] },
+          { name: "Byerley Turk", skills: [210281] },
+        ],
+      },
+      { how: "goddessLevels", skills: [200154] },
+      { how: "yearEndWins", skills: [200511] },
+    ],
+    teammates: [],
+  },
 ];
 
 const EXPECTED_SKILL_NAMES = {
@@ -102,6 +119,11 @@ const EXPECTED_SKILL_NAMES = {
   200711: "Trackblazer",
   200501: "Lane Legerdemain",
   210071: "I Wanna Win with You",
+  210261: "Wisdom of the Sun",
+  210271: "Wisdom of the Sea",
+  210281: "Wisdom of the Earth",
+  200154: "Firm Course Menace",
+  200511: "In Body and Mind",
 };
 const IMAGE_SIZES = { card: [120, 160], skill: [64, 64], chara: [72, 116] };
 
@@ -273,6 +295,7 @@ const BASE_MAX_LEVEL = { 1: 20, 2: 25, 3: 30 };
 const LIMIT_BREAKS = [0, 1, 2, 3, 4];
 const HINT_FREQUENCY = 18;
 const HINT_LEVELS = 17;
+const EVOLVED_SKILL_RARITY = 6;
 
 function effectAt(effect, level) {
   let value = 0;
@@ -363,6 +386,7 @@ function buildDataset({ cards, charas, skills, overrides, sparks }) {
   const uniqueIds = new Set(outCharas.map((ch) => ch.unique).filter(Boolean));
 
   const outSkills = skills
+    .filter((s) => s.rarity !== EVOLVED_SKILL_RARITY)
     .filter((s) => s.skillId >= 200000 || uniqueIds.has(s.skillId))
     .map((s) => ({
       id: s.skillId,
@@ -372,7 +396,7 @@ function buildDataset({ cards, charas, skills, overrides, sparks }) {
       icon: s.iconId,
       sp: s.needSkillPoint || 0,
       low: lowerLinks.get(s.skillId) || 0,
-      inh: inheritable.has(s.skillId) || s.skillId >= 900000 ? 1 : 0,
+      inh: inheritable.has(s.skillId) || (s.skillId >= 900000 && s.skillId < 1000000) ? 1 : 0,
       desc: cleanDescription(s.skillDesc),
     }))
     .sort((a, b) => a.id - b.id);
