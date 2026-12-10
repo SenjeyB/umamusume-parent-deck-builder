@@ -117,8 +117,12 @@
     return Boolean(skill) && skill.rar >= 2 && skill.id < 900000;
   }
 
+  function isInheritedUniqueSkill(skill) {
+    return Boolean(skill) && skill.id >= 900000 && skill.id < 1000000;
+  }
+
   function isInheritableSkill(skill) {
-    return Boolean(skill) && (Boolean(skill.inh) || skill.id >= 900000);
+    return Boolean(skill) && (Boolean(skill.inh) || isInheritedUniqueSkill(skill));
   }
 
   function createIndex(data) {
@@ -1187,5 +1191,5 @@
     };
   }
 
-  root.UmaSolver = { TYPES, DECK_SIZE, MAX_WANTED, MAX_LIMIT_BREAK, createIndex, expandDown, charaSkillIds, weightsFor, solve, isGoldSkill, isInheritableSkill, inheritableFallback, limitBreakOf, hintStat, hintPool, hintOdds };
+  root.UmaSolver = { TYPES, DECK_SIZE, MAX_WANTED, MAX_LIMIT_BREAK, createIndex, expandDown, charaSkillIds, weightsFor, solve, isGoldSkill, isInheritedUniqueSkill, isInheritableSkill, inheritableFallback, limitBreakOf, hintStat, hintPool, hintOdds };
 })(typeof window !== "undefined" ? window : globalThis);

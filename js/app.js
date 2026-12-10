@@ -172,7 +172,7 @@
   const cardLabel = (card) => `${card.chara} ${card.title}`;
   const charaLabel = (chara) => `${chara.name} ${chara.title}`;
   const isGold = (skill) => S.isGoldSkill(skill);
-  const isInheritedUnique = (skill) => skill.id >= 900000;
+  const isInheritedUnique = (skill) => S.isInheritedUniqueSkill(skill);
   const isInheritable = (skill) => S.isInheritableSkill(skill);
   const fallbackOf = (skill) => (isInheritable(skill) ? null : index.skillById.get(S.inheritableFallback(index, skill.id)) || null);
   const scenarioById = (id) => (data.scenarios || []).find((sc) => sc.id === id) || null;
